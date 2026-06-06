@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>VIP PXVYTE</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050505;--text:#fff;--card:#111;--primary:#00ffd5;--secondary:#ff00cc}
+body.light{--bg:#f5f5f5;--text:#111;--card:#fff}
+body{font-family:'Poppins',Arial;background:var(--bg);color:var(--text);min-height:100vh;transition:0.3s}
+.page{display:none}
+.page.active{display:block}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+
+.bg{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0a0a0a,#1a1a2e);z-index:-1;opacity:0.45}
+.bg::before{content:"";position:absolute;width:100%;height:100%;background:radial-gradient(circle at 20% 80%,rgba(0,255,213,0.15),transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,0,204,0.15),transparent 50%);animation:20s linear infinite rotate}
+@keyframes rotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+.page.active{animation:fadeIn 0.4s ease-out}
+header{background:rgba(0,0,0,0.85);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+h3{color:var(--primary);font-size:18px;font-weight:700;letter-spacing:1px}
+h2{font-size:24px;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn{padding:12px 24px;border:none;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.3s}
+.btn1{background:var(--primary);color:#000}
+.btn1:hover{transform:scale(1.05);box-shadow:0 5px 25px rgba(0,255,213,0.5)}
+.btn2{background:#333;color:#fff}
+.btn2:hover{background:var(--primary);color:#000}
+
+.box{background:var(--card);border:1px solid var(--primary);border-radius:20px;padding:35px;width:90%;max-width:380px;margin:50px auto;text-align:center;animation:slideIn 0.5s}
+
+input,textarea,select{width:100%;padding:14px;margin:10px 0;border-radius:10px;background:var(--card);color:var(--text);border:1px solid #333;transition:all 0.3s;font-family:'Poppins',Arial}
+input:focus,textarea:focus{outline:none;border-color:var(--primary)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding:20px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;cursor:pointer;transition:all 0.3s;border:1px solid transparent}
+.card:hover{transform:scale(1.05) translateY(-10px);box-shadow:0 20px 50px rgba(0,255,213,0.4);border-color:var(--primary)}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-body{padding:14px;text-align:center}
+.title{font-size:14px;font-weight:600}
+
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.menu div{background:var(--card);border:1px solid var(--primary);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s;font-weight:600}
+.menu div:hover{transform:translateY(-8px);background:var(--primary);color:var(--bg);box-shadow:0 15px 40px rgba(0,255,213,0.5)}
+
+.stars{font-size:45px}
+.star{color:#444;cursor:pointer;transition:all 0.3s}
+.star:hover,.star.active{color:#ffdd00;transform:scale(1.2)}
+
+.theme{display:flex;gap:10px}
+.theme button{flex:1;padding:12px;border:2px solid #333;background:0;color:var(--text);border-radius:8px;transition:all 0.3s;font-weight:600}
+.theme .active{border-color:var(--primary);color:var(--primary)}
+
+.admin{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:15px}
+.box2{background:var(--card);border:1px solid var(--primary);border-radius:14px;padding:18px}
+.list{background:rgba(0,0,0,0.4);padding:12px;border-radius:10px;max-height:160px;overflow-y:auto}
+.list div{padding:12px;border-bottom:1px solid #222;font-size:12px}
+
+.detail-box{display:flex;gap:25px;max-width:950px;margin:25px auto;padding:30px;background:var(--card);border-radius:20px;animation:slideIn 0.5s;border:1px solid var(--primary)}
+.detail-left{width:45%}
+.detail-right{width:55%;text-align:left}
+.detail-img{width:100%;border-radius:14px;margin-bottom:18px}
+.detail-title{color:var(--primary);font-size:32px;font-weight:700;margin-bottom:15px}
+.detail-desc{background:rgba(0,0,0,0.4);padding:20px;border-radius:14px;line-height:1.8;min-height:130px;font-size:15px}
+.detail-btns{display:flex;gap:15px;margin-top:28px}
+.detail-btns .btn{flex:1;padding:16px;font-size:15px}
+
+.profile-circle{width:40px;height:40px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;color:#000;font-size:18px;cursor:pointer;transition:all 0.3s;overflow:hidden;border:2px solid transparent}
+.profile-circle:hover{transform:scale(1.15);box-shadow:0 0 25px var(--primary)}
+.profile-circle img{width:100%;height:100%;object-fit:cover}
+
+.header-btn{background:transparent;border:none;color:var(--text);font-size:24px;cursor:pointer;padding:8px;transition:all 0.3s}
+.header-btn:hover{color:var(--primary)}
+
+.popup-menu{position:absolute;top:60px;right:15px;background:var(--card);border:1px solid var(--primary);border-radius:14px;padding:12px;min-width:190px;display:none;z-index:200;animation:fadeIn 0.3s}
+.popup-menu.show{display:block}
+.popup-menu div{padding:14px;border-bottom:1px solid #222;cursor:pointer;transition:all 0.3s;text-align:left;border-radius:10px;font-weight:500}
+.popup-menu div:hover{background:var(--primary);color:#000}
+
+.popup-profile{position:absolute;top:60px;right:15px;background:var(--card);border:1px solid var(--primary);border-radius:16px;padding:18px;min-width:220px;display:none;z-index:200;animation:fadeIn 0.3s}
+.popup-profile.show{display:block}
+.popup-profile h4{margin-bottom:12px;color:var(--primary);font-weight:600}
+.popup-profile input{font-size:14px;padding:12px}
+.popup-profile .btn{width:100%;margin-top:10px}
+
+.header-left{display:flex;align-items:center;gap:10px}
+
+.hero-section{background:linear-gradient(180deg,rgba(0,0,0,0.9)0%,transparent 100%);padding:35px 25px 60px;text-align:center}
+.hero-title{font-size:32px;margin-bottom:10px;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+.hero-subtitle{color:#aaa;font-size:16px;margin-bottom:25px}
+
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 25px 25px}
+.category-card{background:var(--card);border:1px solid var(--primary);border-radius:18px;padding:28px;text-align:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.category-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+.category-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,255,213,0.35)}
+.category-icon{font-size:35px;margin-bottom:12px}
+.category-name{font-weight:700;font-size:15px}
+
+.content-section{padding:25px}
+.section-title{font-size:20px;margin-bottom:18px;padding-left:12px;border-left:4px solid var(--primary);font-weight:600}
+
+.search-box{background:var(--card);border:1px solid var(--primary);border-radius:30px;padding:14px 22px;margin:0 25px 25px;display:flex;align-items:center;gap:12px}
+.search-box input{border:none;background:0;margin:0;padding:0}
+.search-box input:focus{outline:none}
+.search-icon{font-size:20px}
+
+.welcome-banner{background:linear-gradient(135deg,rgba(0,255,213,0.25),rgba(255,0,204,0.25));border:1px solid var(--primary);border-radius:18px;padding:25px;margin:0 25px 25px;text-align:center}
+.welcome-banner h2{font-size:26px;margin-bottom:8px}
+.welcome-banner p{color:#aaa}
+
+.status-badge{background:var(--primary);color:#000;padding:5px 12px;border-radius:25px;font-size:11px;font-weight:700}
+
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;justify-content:center;align-items:center;z-index:1000}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border:2px solid var(--primary);border-radius:20px;padding:30px;max-width:400px;width:90%;text-align:center;animation:slideIn 0.4s}
+.modal h3{font-size:22px;margin-bottom:20px}
+.modal .preview{width:150px;height:150px;border-radius:50%;margin:15px auto;border:3px solid var(--primary);overflow:hidden;background:var(--bg)}
+.modal .preview img{width:100%;height:100%;object-fit:cover}
+.modal input[type="file"]{display:none}
+.modal .slider-container{width:100%;margin:15px 0}
+.modal input[type="range"]{width:100%;accent-color:var(--primary)}
+.modal .actions{display:flex;gap:10px;margin-top:20px}
+.modal .actions .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+
+<!-- LOGIN -->
+<div id="pLogin" class="page active">
+<div class="box" style="margin-top:12vh">
+<h2>VIP PXVB</h2>
+<p style="color:#aaa">Login to continue</p>
+<input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password">
+<button class="btn btn1" onclick="login()">LOGIN</button>
+<button class="btn btn2" onclick="show('pRegister')">CREATE ACCOUNT</button>
+<p style="font-size:11px;margin-top:12px;color:#666"></p>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div id="pRegister" class="page">
+<div class="box" style="margin-top:12vh">
+<h2>REGISTER</h2>
+<p style="color:#aaa">Needs admin approval</p>
+<input id="newUser" placeholder="Username"><input id="newPass" type="password" placeholder="Password">
+<button class="btn btn1" onclick="register()">REGISTER</button>
+<button class="btn btn2" onclick="show('pLogin')">BACK</button>
+</div>
+</div>
+
+<!-- HOME -->
+<div id="pHome" class="page">
+<header>
+<div class="header-left">
+<button class="header-btn" onclick="toggleMenu()">⚙</button>
+<h3>PXVYTE</h3>
+</div>
+<div style="display:flex;align-items:center;gap:14px">
+<span id="headerNick" style="font-size:13px;color:var(--primary);font-weight:500">User</span>
+<div id="profileCircle" class="profile-circle" onclick="toggleProfile()">U</div>
+</div>
+</header>
+
+<div id="popupMenu" class="popup-menu">
+<div onclick="show('pFeedback');hidePopups()">★ Feedback</div>
+<div onclick="show('pSettings');hidePopups()">⚙ Settings</div>
+<div onclick="show('pRequest');hidePopups()">✉ Request Form</div>
+</div>
+
+<div id="popupProfile" class="popup-profile">
+<h4>Profile</h4>
+<input id="editNick" placeholder="Nickname">
+<button class="btn btn1" onclick="openProfileEditor()">📷 Change Photo</button>
+<button class="btn btn1" onclick="saveNick()">Save</button>
+<button class="btn btn2" onclick="logout()">Logout</button>
+</div>
+
+<div id="profileEditor" class="modal-overlay">
+<div class="modal">
+<h3>Change Profile Photo</h3>
+<div class="preview" id="previewContainer">
+<img id="previewImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2300ffd5'/%3E%3Ctext x='50' y='55' font-size='40' text-anchor='middle' fill='%23000'%3EU%3C/text%3E%3C/svg%3E">
+</div>
+<label class="btn btn1">
+📁 Choose Image
+<input type="file" id="profileUpload" accept="image/*" onchange="previewProfilePhoto()">
+</label>
+<div class="slider-container">
+<label style="font-size:12px;color:#aaa">Zoom:</label>
+<input type="range" id="zoomSlider" min="1" max="3" step="0.1" value="1" onchange="updatePreview()">
+</div>
+<div class="actions">
+<button class="btn btn2" onclick="closeProfileEditor()">Cancel</button>
+<button class="btn btn1" onclick="saveProfilePhoto()">Save</button>
+</div>
+</div>
+</div>
+
+<div class="hero-section">
+<h1 class="hero-title">WELCOME TO PXVYTE</h1>
+<p class="hero-subtitle">Stream Movies, TV Series, Apps & Games</p>
+</div>
+
+<div class="welcome-banner">
+<h2>Hello, <span id="welcomeNick">User</span>! <span class="status-badge">✓ Online</span></h2>
+<p>Explore our premium collection</p>
+</div>
+
+<div class="search-box">
+<span class="search-icon">🔍</span>
+<input id="searchInput" placeholder="Search content..." onkeyup="searchContent()">
+</div>
+
+<div class="category-grid">
+<div class="category-card" onclick="section('Movies')">
+<div class="category-icon">🎬</div>
+<div class="category-name">MOVIES</div>
+</div>
+<div class="category-card" onclick="section('TV Series')">
+<div class="category-icon">📺</div>
+<div class="category-name">TV SERIES</div>
+</div>
+<div class="category-card" onclick="section('Apps')">
+<div class="category-icon">📱</div>
+<div class="category-name">APPS</div>
+</div>
+<div class="category-card" onclick="section('PC Games')">
+<div class="category-icon">🎮</div>
+<div class="category-name">PC GAMES</div>
+</div>
+</div>
+
+<div class="content-section">
+<h3 class="section-title">★ Latest Content</h3>
+<div class="grid" id="recentGrid"></div>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div id="pSettings" class="page">
+<header><h3>SETTINGS</h3><button class="btn btn2" onclick="show('pHome')">Back</button></header>
+<div class="box" style="margin-top:12vh">
+<h2>Theme</h2>
+<div class="theme">
+<button class="active" id="dark" onclick="setTheme('dark')">DARK</button>
+<button id="light" onclick="setTheme('light')">LIGHT</button>
+</div>
+<p>User: <span id="dispUser">Guest</span></p>
+<button class="btn btn2" onclick="logout()">LOGOUT</button>
+</div>
+</div>
+
+<!-- FEEDBACK -->
+<div id="pFeedback" class="page">
+<header><h3>FEEDBACK</h3><button class="btn btn2" onclick="show('pHome')">Back</button></header>
+<div class="box" style="margin-top:12vh">
+<h2>Rate Us</h2>
+<div class="stars">
+<span class="star" id="s1" onclick="star(1)">★</span>
+<span class="star" id="s2" onclick="star(2)">★</span>
+<span class="star" id="s3" onclick="star(3)">★</span>
+<span class="star" id="s4" onclick="star(4)">★</span>
+<span class="star" id="s5" onclick="star(5)">★</span>
+</div>
+<p id="rateTxt">0 stars</p>
+<textarea id="feedMsg" placeholder="Message..."></textarea>
+<button class="btn btn1" onclick="subFeed()">SUBMIT</button>
+</div>
+</div>
+
+<!-- REQUEST -->
+<div id="pRequest" class="page">
+<header><h3>REQUEST</h3><button class="btn btn2" onclick="show('pHome')">Back</button></header>
+<div class="box" style="margin-top:12vh">
+<h2>Request</h2>
+<input id="reqTitle" placeholder="Title">
+<textarea id="reqDesc" placeholder="Description"></textarea>
+<button class="btn btn1" onclick="subReq()">SEND</button>
+</div>
+</div>
+
+<!-- SECTION -->
+<div id="pSection" class="page">
+<header><h3 id="secTitle">CATEGORY</h3><button class="btn btn2" onclick="show('pHome')">Back</button></header>
+<div class="grid" id="secGrid"></div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div id="pDetail" class="page">
+<header><h3 id="detTitle">DETAILS</h3><button class="btn btn2" onclick="show('pSection')">Back</button></header>
+<div class="detail-box">
+<div class="detail-left">
+<img id="detImg" class="detail-img">
+</div>
+<div class="detail-right">
+<h2 id="detTitle2" class="detail-title"></h2>
+<p id="detDesc" class="detail-desc"></p>
+<div class="detail-btns">
+<button class="btn btn1" onclick="watchOnline()">▶ WATCH</button>
+<button class="btn btn2" onclick="downloadNow()">⬇ DOWNLOAD</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="pAdmin" class="page">
+<header><h3>ADMIN PANEL</h3><button class="btn btn2" onclick="logout()">Logout</button></header>
+<div class="admin">
+<div class="box2">
+<h3>Upload Content</h3>
+<input id="pName" placeholder="Title">
+<input id="pThumb" placeholder="Thumbnail URL">
+<input id="pCover" placeholder="Cover Image URL">
+<input id="pLink" placeholder="Watch Link">
+<input id="pDown" placeholder="Download Link">
+<textarea id="pDesc" placeholder="Description"></textarea>
+<select id="pSec"><option>Movies</option><option>TV Series</option><option>Apps</option><option>PC Games</option></select>
+<button class="btn btn1" onclick="upload()">UPLOAD</button>
+<br><br><input id="bgUrl" placeholder="BG Image URL"><button class="btn btn2" onclick="setBg()">SET BG</button>
+</div>
+<div class="box2"><h3>Pending Users</h3><div class="list" id="uList"></div></div>
+<div class="box2"><h3>User Stats</h3><div class="list" id="sList"></div></div>
+<div class="box2"><h3>Requests</h3><div class="list" id="rList"></div></div>
+<div class="box2"><h3>Feedbacks</h3><div class="list" id="fList"></div></div>
+</div>
+</div>
+
+<script>
+// UPDATED ADMIN CREDENTIALS
+var users=[
+{u:"ADMIN@69",p:"PrincessALTHEA24",a:true,logins:0,device:"",lastLogin:"",nick:"Admin",photo:""}
+];
+
+var products=[
+{n:"Avengers Endgame",t:"https://i.imgur.com/3ZQ3Z9K.jpg",c:"https://i.imgur.com/3ZQ3Z9K.jpg",l:"https://google.com",d:"https://google.com",s:"Movies",desc:"Epic Marvel superhero film"},
+{n:"Money Heist",t:"https://i.imgur.com/8Q2Z9xA.jpg",c:"https://i.imgur.com/8Q2Z9xA.jpg",l:"https://google.com",d:"https://google.com",s:"TV Series",desc:"Spanish heist series"},
+{n:"VPN Pro",t:"https://i.imgur.com/2cQ9v9Y.jpg",c:"https://i.imgur.com/2cQ9v9Y.jpg",l:"https://google.com",d:"https://google.com",s:"Apps",desc:"Best VPN app for security"},
+{n:"GTA V",t:"https://i.imgur.com/7XQ9k2B.jpg",c:"https://i.imgur.com/7XQ9k2B.jpg",l:"https://google.com",d:"https://google.com",s:"PC Games",desc:"Open world action game"}
+];
+
+var reqs=[];var feeds=[];var curUser="";var starNum=0;
+var currentProduct=null;var userNick="User";var userPhoto="";
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function toggleMenu(){
+document.getElementById("popupMenu").classList.toggle("show");
+document.getElementById("popupProfile").classList.remove("show");
+}
+
+function toggleProfile(){
+document.getElementById("popupProfile").classList.toggle("show");
+document.getElementById("popupMenu").classList.remove("show");
+}
+
+function hidePopups(){
+document.getElementById("popupMenu").classList.remove("show");
+document.getElementById("popupProfile").classList.remove("show");
+}
+
+function openProfileEditor(){
+toggleProfile();
+document.getElementById("profileEditor").classList.add("show");
+var idx=users.findIndex(x=>x.u==curUser);
+if(idx>-1 && users[idx].photo){
+document.getElementById("previewImg").src=users[idx].photo;
+}
+}
+
+function closeProfileEditor(){
+document.getElementById("profileEditor").classList.remove("show");
+}
+
+function previewProfilePhoto(){
+var file=document.getElementById("profileUpload").files[0];
+if(file){
+var reader=new FileReader();
+reader.onload=function(e){
+document.getElementById("previewImg").src=e.target.result;
+}
+reader.readAsDataURL(file);
+}
+}
+
+function updatePreview(){
+var zoom=document.getElementById("zoomSlider").value;
+var img=document.getElementById("previewImg");
+img.style.transform="scale("+zoom+")";
+}
+
+function saveProfilePhoto(){
+var photoSrc=document.getElementById("previewImg").src;
+if(curUser){
+var idx=users.findIndex(x=>x.u==curUser);
+if(idx>-1){
+users[idx].photo=photoSrc;
+userPhoto=photoSrc;
+var circle=document.getElementById("profileCircle");
+circle.innerHTML='<img src="'+photoSrc+'">';
+alert("Profile photo saved!");
+}
+}
+closeProfileEditor();
+}
+
+function login(){
+var u=document.getElementById("user").value;
+var p=document.getElementById("pass").value;
+var device=navigator.userAgent;
+var now=new Date().toLocaleString();
+
+// Check admin
+if(u.toUpperCase()=="ADMIN@69"&&p=="PrincessALTHEA24"){
+curUser="ADMIN@69";
+var idx=users.findIndex(x=>x.u=="ADMIN@69");
+if(idx>-1){
+users[idx].logins++;
+users[idx].device=device;
+users[idx].lastLogin=now;
+}
+show("pAdmin");
+loadAdmin();
+return;
+}
+
+var f=users.find(x=>x.u==u&&x.p==p);
+if(f&&f.a){
+curUser=u;
+userNick=f.nick||u.charAt(0).toUpperCase();
+userPhoto=f.photo||"";
+document.getElementById("dispUser").innerText=u;
+document.getElementById("headerNick").innerText=userNick;
+document.getElementById("welcomeNick").innerText=userNick;
+document.getElementById("editNick").value=f.nick||u;
+
+var circle=document.getElementById("profileCircle");
+if(f.photo){
+circle.innerHTML='<img src="'+f.photo+'">';
+}else{
+circle.innerText=userNick;
+}
+
+var idx=users.findIndex(x=>x.u==u);
+if(idx>-1){
+users[idx].logins++;
+users[idx].device=device;
+users[idx].lastLogin=now;
+}
+
+show("pHome");
+loadRecent();
+}
+else if(f&&!f.a){alert("Not approved!");}
+else{alert("Invalid credentials!");}
+}
+
+function register(){
+var u=document.getElementById("newUser").value;
+var p=document.getElementById("newPass").value;
+var device=navigator.userAgent;
+var now=new Date().toLocaleString();
+
+if(u&&p){
+users.push({u:u,p:p,a:false,logins:0,device:device,lastLogin:now,nick:u,photo:""});
+alert("Registered! Wait for admin approval.");
+show("pLogin");
+}else{alert("Fill all fields!");}
+}
+
+function logout(){
+curUser="";
+show("pLogin");
+}
+
+function saveNick(){
+var nick=document.getElementById("editNick").value;
+if(nick&&curUser){
+var idx=users.findIndex(x=>x.u==curUser);
+if(idx>-1){
+users[idx].nick=nick;
+}
+userNick=nick.charAt(0).toUpperCase();
+document.getElementById("profileCircle").innerText=userNick;
+document.getElementById("headerNick").innerText=nick;
+document.getElementById("welcomeNick").innerText=nick;
+document.getElementById("dispUser").innerText=nick;
+alert("Nickname saved!");
+toggleProfile();
+}else{alert("Enter nickname!");}
+}
+
+function loadRecent(){
+var h="";
+var sorted=products.slice(-8).reverse();
+sorted.forEach(function(p,i){
+var idx=products.indexOf(p);
+h+='<div class="card" onclick="viewDetail('+idx+')"><img src="'+p.t+'"><div class="card-body"><div class="title">'+p.n+'</div></div></div>';
+});
+document.getElementById("recentGrid").innerHTML=h;
+}
+
+function searchContent(){
+var q=document.getElementById("searchInput").value.toLowerCase();
+var h="";
+products.forEach(function(p,i){
+if(p.n.toLowerCase().includes(q)||p.s.toLowerCase().includes(q)){
+h+='<div class="card" onclick="viewDetail('+i+')"><img src="'+p.t+'"><div class="card-body"><div class="title">'+p.n+'</div></div></div>';
+}
+});
+document.getElementById("recentGrid").innerHTML=h||"<p>No results found</p>";
+}
+
+function star(n){
+starNum=n;
+document.getElementById("rateTxt").innerText=n+" stars";
+for(var i=1;i<=5;i++)document.getElementById("s"+i).classList.toggle("active",i<=n);
+}
+
+function subFeed(){
+if(starNum>0){
+feeds.push({s:starNum,m:document.getElementById("feedMsg").value,u:curUser});
+alert("Thank you for your feedback!");
+show("pHome");
+}else{alert("Please click a star!");}
+}
+
+function subReq(){
+var t=document.getElementById("reqTitle").value;
+if(t){
+reqs.push({t:t,d:document.getElementById("reqDesc").value,u:curUser});
+alert("Request sent!");
+show("pHome");
+}else{alert("Enter title!");}
+}
+
+function section(cat){
+document.getElementById("secTitle").innerText=cat;
+var h="";
+products.forEach(function(p,i){
+if(p.s==cat){
+h+='<div class="card" onclick="viewDetail('+i+')"><img src="'+p.t+'"><div class="card-body"><div class="title">'+p.n+'</div></div></div>';
+}
+});
+document.getElementById("secGrid").innerHTML=h||"<p>No content in this category</p>";
+show("pSection");
+}
+
+function viewDetail(i){
+currentProduct=products[i];
+document.getElementById("detTitle").innerText=products[i].n;
+document.getElementById("detTitle2").innerText=products[i].n;
+document.getElementById("detImg").src=products[i].t;
+document.getElementById("detDesc").innerText=products[i].desc;
+show("pDetail");
+}
+
+function watchOnline(){
+if(currentProduct&&currentProduct.l){
+window.open(currentProduct.l,'_blank');
+}else{alert("Link not available!");}
+}
+
+function downloadNow(){
+if(currentProduct){
+window.open(currentProduct.d,'_blank');
+}else{alert("Link not available!");}
+}
+
+function setBg(){
+var u=document.getElementById("bgUrl").value;
+if(u){
+document.getElementById("bg").style.background="url("+u+") center/cover";
+}else{alert("Enter image URL!");}
+}
+
+function setTheme(t){
+if(t=="light"){
+document.body.classList.add("light");
+document.getElementById("light").classList.add("active");
+document.getElementById("dark").classList.remove("active");
+}else{
+document.body.classList.remove("light");
+document.getElementById("dark").classList.add("active");
+document.getElementById("light").classList.remove("active");
+}
+}
+
+function upload(){
+var n=document.getElementById("pName").value;
+if(n){
+products.push({
+n:n,
+t:document.getElementById("pThumb").value||"",
+c:document.getElementById("pCover").value||"",
+l:document.getElementById("pLink").value||"#",
+d:document.getElementById("pDown").value||"#",
+s:document.getElementById("pSec").value,
+desc:document.getElementById("pDesc").value||"No description"
+});
+alert("Content uploaded successfully!");
+}else{alert("Enter title!");}
+}
+
+function loadAdmin(){
+var uh="";
+users.forEach(function(u,i){
+if(!u.a){
+uh+='<div>'+u.u+' <button onclick="appr('+i+')" class="btn btn1" style="padding:5px 10px;font-size:10px">Approve</button></div>';
+}
+});
+document.getElementById("uList").innerHTML=uh||"None";
+
+var sh="";
+users.forEach(function(u,i){
+if(u.a){
+var deviceType=u.device.length>50?"Mobile":"Desktop";
+sh+='<div><b>'+u.u+'</b> ['+(u.nick||u.u)+']<br>Logins: '+u.logins+' | '+deviceType+'<br>Last: '+u.lastLogin+'</div>';
+}
+});
+document.getElementById("sList").innerHTML=sh||"None";
+
+var rh="";
+reqs.forEach(function(r){
+rh+='<div>'+r.t+' - by '+r.u+'</div>';
+});
+document.getElementById("rList").innerHTML=rh||"None";
+
+var fh="";
+feeds.forEach(function(f){
+fh+='<div>'+f.s+'★ - by '+f.u+'<br>'+f.m+'</div>';
+});
+document.getElementById("fList").innerHTML=fh||"None";
+}
+
+function appr(i){
+users[i].a=true;
+loadAdmin();
+alert("User approved!");
+}
+</script>
+</body>
+</html>
